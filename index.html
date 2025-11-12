@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plato del Bienestar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marykate&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'yellow-300': '#f3d15b',
+                        'yellow-500': '#f3d15b',
+                        'green-200': '#a8d4a8',
+                        'green-300': '#86c486',
+                        'green-400': '#60a5fa',
+                        'blue-100': '#dbeafe',
+                        'blue-200': '#bfdbfe',
+                        'blue-300': '#93c5fd',
+                        'blue-500': '#3b82f6',
+                        'blue-600': '#2563eb',
+                        'red-100': '#fee2e2',
+                        'red-500': '#ef4444',
+                        'red-600': '#dc2626',
+                        'red-700': '#b91c1c',
+                        'purple-900': '#4c1d95'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Marykate&family=Nunito+Sans:wght@300;400;600;700&display=swap');
+        
+        .marykate-font {
+            font-family: 'Marykate', cursive;
+        }
+        
+        .nunito-font {
+            font-family: 'Nunito Sans', sans-serif;
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans relative overflow-x-hidden">
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="w-5 h-5 text-yellow-500" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold marykate-font text-white">Plato del Bienestar</span>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#" class="transition-colors nunito-font text-white hover:text-yellow-300" onclick="scrollToSection('hero')">Inicio</a>
+                <a href="#" class="transition-colors nunito-font text-white hover:text-yellow-300" onclick="scrollToSection('activities')">Contáctanos</a>
+                <a href="#" class="transition-colors nunito-font text-white hover:text-yellow-300">Blog</a>
+                <a href="#" class="transition-colors nunito-font text-white hover:text-yellow-300">Recursos</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <button class="p-2 transition-colors text-white hover:text-yellow-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+                <div class="relative">
+                    <button class="flex items-center space-x-1 transition-colors nunito-font text-white hover:text-yellow-300">
+                        <span>Menú</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                </div>
+                <button class="p-2 transition-colors text-white hover:text-yellow-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="w-5 h-5" viewBox="0 0 16 16">
+                        <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                    </svg>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section - Light Yellow Background with Bowl and Fork Illustration -->
+    <section id="hero" class="pt-24 pb-16 relative z-10 bg-yellow-300">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <h1 class="text-4xl md:text-5xl font-bold marykate-font text-gray-800 mb-6">
+                        ¡Hola, familias!
+                    </h1>
+                    <p class="text-lg md:text-xl nunito-font text-gray-800 mb-8 leading-relaxed">
+                        Aquí comienza una aventura deliciosa hacia una vida más sana y equilibrada. En el Plato del Bienestar aprenderás junto a tus hijos cómo alimentarse bien, moverse más y disfrutar cuidando su cuerpo y mente.
+                    </p>
+                    <p class="text-lg md:text-xl nunito-font text-gray-800 mb-12 leading-relaxed">
+                        Cada plato, cada bocado y cada juego son pasos hacia un bienestar más feliz.
+                    </p>
+                    <button 
+                        onclick="scrollToSection('activities')"
+                        class="px-6 py-3 bg-green-200 text-gray-800 rounded-full font-medium hover:bg-green-300 transition-colors transform hover:scale-105 nunito-font"
+                    >
+                        Comienza tu viaje hacia una mejor salud
+                    </button>
+                </div>
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <!-- Bowl with Salad and Fork Illustration -->
+                        <div class="bg-white p-8 rounded-xl shadow-2xl">
+                            <div class="flex justify-center items-center h-64">
+                                <div class="relative">
+                                    <!-- Bowl -->
+                                    <div class="w-40 h-32 bg-blue-500 rounded-t-full rounded-b-lg flex items-end justify-center">
+                                        <div class="w-32 h-16 bg-blue-600 rounded-t-full"></div>
+                                    </div>
+                                    
+                                    <!-- Shadow under bowl -->
+                                    <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-32 h-8 bg-purple-900 rounded-full opacity-50"></div>
+                                    
+                                    <!-- Salad contents -->
+                                    <div class="absolute -top-12 left-1/2 transform -translate-x-1/2">
+                                        <!-- Lettuce leaves -->
+                                        <div class="w-32 h-24 bg-green-300 rounded-full opacity-80"></div>
+                                        <div class="absolute -top-2 -left-2 w-28 h-20 bg-green-400 rounded-full opacity-70"></div>
+                                        <div class="absolute -bottom-2 -right-2 w-28 h-20 bg-green-200 rounded-full opacity-70"></div>
+                                        
+                                        <!-- Tomato slices -->
+                                        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-10 h-10 bg-red-500 rounded-full flex items-center justify-center">
+                                            <div class="w-8 h-8 bg-red-400 rounded-full"></div>
+                                        </div>
+                                        <div class="absolute top-2 right-4 w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
+                                            <div class="w-6 h-6 bg-red-400 rounded-full"></div>
+                                        </div>
+                                        <div class="absolute -top-2 left-4 w-7 h-7 bg-red-500 rounded-full flex items-center justify-center">
+                                            <div class="w-5 h-5 bg-red-400 rounded-full"></div>
+                                        </div>
+                                        
+                                        <!-- Fork -->
+                                        <div class="absolute -top-8 -left-8 rotate-12 w-24 h-3 bg-gray-400 rounded-full"></div>
+                                        <div class="absolute -top-6 -left-6 rotate-12 w-20 h-1 bg-gray-500 rounded-full"></div>
+                                        <div class="absolute -top-7 -left-7 rotate-12 w-16 h-1 bg-gray-500 rounded-full"></div>
+                                        
+                                        <!-- Bubbles -->
+                                        <div class="absolute w-4 h-4 bg-white rounded-full" style="top: 10px; left: 20px;"></div>
+                                        <div class="absolute w-4 h-4 bg-white rounded-full" style="top: 15px; left: 25px;"></div>
+                                        <div class="absolute w-4 h-4 bg-white rounded-full" style="top: 12px; left: 30px;"></div>
+                                        <div class="absolute w-4 h-4 bg-white rounded-full" style="top: 18px; left: 35px;"></div>
+                                        <div class="absolute w-4 h-4 bg-white rounded-full" style="top: 14px; left: 40px;"></div>
+                                        <div class="absolute w-4 h-4 bg-white rounded-full" style="top: 20px; left: 45px;"></div>
+                                        <div class="absolute w-4 h-4 bg-white rounded-full" style="top: 16px; left: 50px;"></div>
+                                        <div class="absolute w-4 h-4 bg-white rounded-full" style="top: 22px; left: 55px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Decorative elements -->
+                        <div class="absolute -top-4 -right-4 w-20 h-20 bg-yellow-500 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="w-8 h-8 text-white" viewBox="0 0 16 16">
+                                <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                            </svg>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-green-400 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="w-6 h-6 text-white" viewBox="0 0 16 16">
+                                <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022l-.074.997zm2.004.45a7.003 7.003 0 0 0-.985-.299l.219-.976c.383.086.76.2 1.126.342l-.36.933zm1.37.71a7.01 7.01 0 0 0-.439-.27l.493-.87a8.025 8.025 0 0 1 .979.654l-.615.789a6.996 6.996 0 0 0-.418-.302zm1.834 1.79a6.99 6.99 0 0 0-.653-.796l.724-.69c.27.285.52.59.747.91l-.818.576zm.744 1.352a7.08 7.08 0 0 0-.214-.468l.893-.45a7.976 7.976 0 0 1 .45 1.088l-.95.313a7.023 7.023 0 0 0-.179-.483zm.53 2.507a6.991 6.991 0 0 0-.1-1.025l.985-.17c.067.386.106.778.116 1.17l-1 .025zm-.131 1.538c.033-.17.06-.339.081-.51l.993.123a7.957 7.957 0 0 1-.23 1.155l-.964-.267c.046-.165.086-.332.12-.5z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="py-16 relative z-10 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold marykate-font text-gray-800 mb-4">Actividades</h2>
+                <p class="text-gray-800 max-w-2xl mx-auto mb-6 nunito-font">
+                    Nuestro equipo está compuesto de enfermeras con mucha experiencia. Propondrán a sus hijos actividades educativas, lúdicas, variadas y adaptadas a su etapa de desarrollo.
+                </p>
+                <button 
+                    onclick="toggleTestimonials()"
+                    id="toggle-testimonials"
+                    class="mt-6 px-6 py-3 bg-green-200 text-gray-800 rounded-full font-medium hover:bg-green-300 transition-colors transform hover:scale-105 nunito-font"
+                >
+                    Más información
+                </button>
+            </div>
+
+            <div id="testimonials-section" class="hidden bg-green-100 p-8 rounded-xl mb-12">
+                <h3 class="text-2xl font-bold marykate-font text-gray-800 mb-4">Voces de Familia</h3>
+                <p class="text-xl text-gray-700 mb-6 nunito-font">Porque el bienestar se vive y se comparte.</p>
+                <p class="text-gray-800 mb-8 nunito-font">
+                    En Plato del Bienestar creemos que cada familia tiene una historia que inspira. En esta sección, los padres comparten cómo pequeños cambios en la alimentación, el juego y los hábitos diarios han mejorado la salud y felicidad de sus hijos.
+                </p>
+                
+                <div id="testimonial-content" class="bg-white p-6 rounded-lg shadow">
+                    <blockquote class="text-lg text-gray-800 italic mb-4 nunito-font">"Antes mi hijo no quería probar verduras. Ahora, gracias al Plato Interactivo, es él quien me enseña cómo combinarlas."</blockquote>
+                    <cite class="text-gray-600 font-medium nunito-font">— Laura, mamá de Mateo (7 años)</cite>
+                </div>
+                
+                <div class="flex justify-center mt-8 space-x-2">
+                    <button 
+                        onclick="setCurrentTestimonial(0)" 
+                        id="testimonial-btn-0"
+                        class="w-3 h-3 rounded-full bg-green-400"
+                    ></button>
+                    <button 
+                        onclick="setCurrentTestimonial(1)" 
+                        id="testimonial-btn-1"
+                        class="w-3 h-3 rounded-full bg-gray-300"
+                    ></button>
+                </div>
+                
+                <div class="mt-8 bg-white p-6 rounded-lg">
+                    <h4 class="text-xl font-semibold marykate-font text-gray-800 mb-4">¿Tienes una historia para contar?</h4>
+                    <p class="text-gray-600 mb-4 nunito-font">
+                        Puedes dejar tu testimonio, subir una foto familiar o contar cómo el bienestar llegó a tu casa. Cada palabra ayuda a motivar a más familias a comenzar su propio cambio.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input 
+                            type="text" 
+                            id="testimonial-name"
+                            placeholder="Tu nombre" 
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-300 nunito-font"
+                        />
+                        <input 
+                            type="text" 
+                            id="testimonial-story"
+                            placeholder="Tu historia" 
+                            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-300 flex-grow nunito-font"
+                        />
+                        <button class="px-6 py-2 bg-green-400 text-white rounded-lg hover:bg-green-500 transition-colors transform hover:scale-105 nunito-font" onclick="submitTestimonial()">
+                            Enviar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div 
+                    class="bg-white p-6 rounded-xl shadow-lg cursor-pointer transform transition-all duration-300 hover:scale-105 hover:shadow-xl"
+                    onclick="showSection('exploradores')"
+                >
+                    <div class="w-16 h-16 bg-blue-200 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="w-8 h-8 text-blue-600" viewBox="0 0 16 16">
+                            <path d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm10.03 4.97a.75.75 0 0 1 .75.75h-3.5a.75.75 0 0 1 0 1.5h2.25V8a.75.75 0 0 1-1.5 0V6.25H7.5a.75.75 0 0 1 0-1.5h3.5zm-7.5 3.5a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5h-4.5V11a.75.75 0 0 1-1.5 0V8.5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold marykate-font text-gray-800 mb-3">Exploradores del Sabor</h3>
+                    <p class="text-gray-600 mb-4 nunito-font font-semibold">Descubre lo que comes.</p>
+                    <p class="text-gray-600 mb-6 nunito-font">Un espacio para que los niños conozcan de dónde vienen los alimentos, sus colores, texturas y beneficios. Pueden hacer clic en frutas, verduras y granos para ver animaciones y datos curiosos. 🥕</p>
+                </div>
+                
+                <div 
+                    class="bg-white p-6 rounded-xl shadow-lg cursor-pointer transform transition-all duration-300 hover:scale-105 hover:shadow-xl"
+                    onclick="showSection('movimiento')"
+                >
+                    <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="w-8 h-8 text-red-400" viewBox="0 0 16 16">
+                            <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm0 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold marykate-font text-gray-800 mb-3">Cuerpo en Movimiento</h3>
+                    <p class="text-gray-600 mb-4 nunito-font font-semibold">Moverse también es bienestar.</p>
+                    <p class="text-gray-600 mb-6 nunito-font">Aquí se promueven actividades físicas fáciles y divertidas para realizar en casa o al aire libre. Pequeñas rutinas con música, estiramientos y retos de coordinación ayudan a los niños a mantener su energía equilibrada.</p>
+                </div>
+                
+                <div 
+                    class="bg-white p-6 rounded-xl shadow-lg cursor-pointer transform transition-all duration-300 hover:scale-105 hover:shadow-xl"
+                    onclick="showSection('familias')"
+                >
+                    <div class="w-16 h-16 bg-green-200 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="w-8 h-8 text-green-600" viewBox="0 0 16 16">
+                            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 2-2 2H6a2 2 0 0 1-2-2v-5c0-1 1-2 2-2h6a2 2 0 0 1 2 2v5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold marykate-font text-gray-800 mb-3">Zona de Familias</h3>
+                    <p class="text-gray-600 mb-4 nunito-font font-semibold">Aprendemos juntos.</p>
+                    <p class="text-gray-600 mb-6 nunito-font">Un espacio de comunidad donde padres y madres pueden compartir experiencias, recetas y logros de sus hijos. También se publican historias reales de familias que están transformando sus hábitos poco a poco. 👨‍👩‍👧‍👦</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three Sections with Color Divisions and Marykate Font -->
+    <!-- Section 1: Exploradores del Sabor - Light Blue -->
+    <section class="py-16 relative z-10 bg-blue-100 border-b-8 border-blue-300">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img 
+                        src="https://placehold.co/500x350/87CEFA/FFFFFF?text=Exploradores+del+Sabor" 
+                        alt="Exploradores del Sabor" 
+                        class="rounded-xl shadow-lg"
+                    />
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold marykate-font text-gray-800 mb-4">Exploradores del Sabor</h3>
+                    <p class="text-xl text-gray-600 mb-4 marykate-font">Descubre lo que comes.</p>
+                    <p class="text-gray-600 mb-6 marykate-font">
+                        Un espacio para que los niños conozcan de dónde vienen los alimentos, sus colores, texturas y beneficios. Pueden hacer clic en frutas, verduras y granos para ver animaciones y datos curiosos. 🥕
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center marykate-font">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 text-blue-500 mr-2" viewBox="0 0 16 16">
+                                <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                            </svg>
+                            Mapa interactivo de los alimentos
+                        </li>
+                        <li class="flex items-center marykate-font">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 text-blue-500 mr-2" viewBox="0 0 16 16">
+                                <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                            </svg>
+                            Fichas ilustradas con datos divertidos
+                        </li>
+                        <li class="flex items-center marykate-font">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 text-blue-500 mr-2" viewBox="0 0 16 16">
+                                <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                            </svg>
+                            Mini videos sobre cómo crecen los ingredientes
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Cuerpo en Movimiento - Red -->
+    <section class="py-16 relative z-10 bg-red-100 border-b-8 border-red-500">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h3 class="text-3xl font-bold marykate-font text-gray-800 mb-4">Cuerpo en Movimiento</h3>
+                    <p class="text-xl text-gray-600 mb-4 marykate-font">Moverse también es bienestar.</p>
+                    <p class="text-gray-600 mb-6 marykate-font">
+                        Aquí se promueven actividades físicas fáciles y divertidas para realizar en casa o al aire libre. Pequeñas rutinas con música, estiramientos y retos de coordinación ayudan a los niños a mantener su energía equilibrada.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center marykate-font">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 text-red-500 mr-2" viewBox="0 0 16 16">
+                                <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                            </svg>
+                            Videos de ejercicios familiares
+                        </li>
+                        <li class="flex items-center marykate-font">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 text-red-500 mr-2" viewBox="0 0 16 16">
+                                <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                            </svg>
+                            Retos de movimiento con recompensas
+                        </li>
+                        <li class="flex items-center marykate-font">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 text-red-500 mr-2" viewBox="0 0 16 16">
+                                <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                            </svg>
+                            Guías para equilibrar descanso y actividad
+                        </li>
+                    </ul>
+                </div>
+                <div class="order-1 md:order-2">
+                    <img 
+                        src="https://placehold.co/500x350/FF4500/FFFFFF?text=Cuerpo+en+Movimiento" 
+                        alt="Cuerpo en Movimiento" 
+                        class="rounded-xl shadow-lg"
+                    />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Zona de Familias - Green -->
+    <section class="py-16 relative z-10 bg-green-100 border-b-8 border-green-500">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img 
+                        src="https://placehold.co/500x350/8FBC8F/FFFFFF?text=Zona+de+Familias" 
+                        alt="Zona de Familias" 
+                        class="rounded-xl shadow-lg"
+                    />
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold marykate-font text-gray-800 mb-4">Zona de Familias</h3>
+                    <p class="text-xl text-gray-600 mb-4 marykate-font">Aprendemos juntos.</p>
+                    <p class="text-gray-600 mb-6 marykate-font">
+                        Un espacio de comunidad donde padres y madres pueden compartir experiencias, recetas y logros de sus hijos. También se publican historias reales de familias que están transformando sus hábitos poco a poco. 👨‍👩‍👧‍👦
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center marykate-font">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 text-green-500 mr-2" viewBox="0 0 16 16">
+                                <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                            </svg>
+                            Foro o muro de participación
+                        </li>
+                        <li class="flex items-center marykate-font">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 text-green-500 mr-2" viewBox="0 0 16 16">
+                                <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                            </svg>
+                            Historias inspiradoras
+                        </li>
+                        <li class="flex items-center marykate-font">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="w-4 h-4 text-green-500 mr-2" viewBox="0 0 16 16">
+                                <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                            </svg>
+                            Actividades para hacer en familia
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Section -->
+    <section class="py-16 relative z-10 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="text-xl text-gray-800 mb-8 nunito-font">
+                    no dejes nada
+                </p>
+                <div class="flex justify-center space-x-8 mb-8">
+                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center cursor-pointer transform transition-transform hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="w-8 h-8 text-white" viewBox="0 0 16 16">
+                            <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                        </svg>
+                    </div>
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center cursor-pointer transform transition-transform hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="w-8 h-8 text-white" viewBox="0 0 16 16">
+                            <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                        </svg>
+                    </div>
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center cursor-pointer transform transition-transform hover:scale-110">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="w-8 h-8 text-white" viewBox="0 0 16 16">
+                            <path d="M2.866 14.85c-.078.444.36.791.746.593l4.499-2.342l4.499 2.342c.386.198.824-.149.746-.593l-.83-4.733l3.522-3.356c.33-.314.16-.888-.282-.95l-4.898-.696l-2.186-4.343c-.199-.394-.78-.394-.979 0l-2.186 4.343l-4.898.696c-.441.062-.612.636-.282.95l3.523 3.356l-.83 4.733z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white text-gray-800 py-8 relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="w-5 h-5 text-white" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314z"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold marykate-font">Plato del Bienestar</span>
+                    </div>
+                    <p class="text-gray-600 nunito-font">© 2025 Plato del Bienestar. Todos los derechos reservados.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 marykate-font">Enlaces</h4>
+                    <ul class="space-y-2 text-gray-600 nunito-font">
+                        <li><a href="#" class="hover:text-gray-800">Inicio</a></li>
+                        <li><a href="#" class="hover:text-gray-800">Contáctanos</a></li>
+                        <li><a href="#" class="hover:text-gray-800">Blog</a></li>
+                        <li><a href="#" class="hover:text-gray-800">Recursos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 marykate-font">Información</h4>
+                    <ul class="space-y-2 text-gray-600 nunito-font">
+                        <li><a href="#" class="hover:text-gray-800">Sobre Nosotros</a></li>
+                        <li><a href="#" class="hover:text-gray-800">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-gray-800">Términos de Uso</a></li>
+                        <li><a href="#" class="hover:text-gray-800">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4 marykate-font">Contacto</h4>
+                    <ul class="space-y-2 text-gray-600 nunito-font">
+                        <li>info@platodelbienestar.com</li>
+                        <li>+1 555-555-5555</li>
+                        <li>Calle Salud 123, Ciudad Bienestar</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button 
+        id="scroll-top"
+        onclick="scrollToTop()"
+        class="fixed bottom-6 right-6 bg-green-400 text-white p-4 rounded-full shadow-lg hover:bg-green-500 transition-colors z-50 hidden"
+    >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="w-6 h-6" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5A.5.5 0 0 0 8 15z"/>
+        </svg>
+    </button>
+
+    <script>
+        // Global variables
+        let isScrolled = false;
+        let showTestimonials = false;
+        let currentTestimonial = 0;
+        let cartItems = [];
+
+        // Handle header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            const scrollTopBtn = document.getElementById('scroll-top');
+            
+            if (window.scrollY > 50 && !isScrolled) {
+                header.classList.remove('bg-transparent', 'py-4');
+                header.classList.add('bg-yellow-300', 'shadow-md', 'py-2');
+                isScrolled = true;
+                
+                // Change text colors
+                const logoText = header.querySelector('.text-white');
+                if (logoText) logoText.classList.remove('text-white');
+                if (logoText) logoText.classList.add('text-gray-800');
+                
+                const navLinks = header.querySelectorAll('.text-white');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-gray-800');
+                });
+                
+                const icons = header.querySelectorAll('.text-white');
+                icons.forEach(icon => {
+                    icon.classList.remove('text-white');
+                    icon.classList.add('text-gray-800');
+                });
+            } else if (window.scrollY <= 50 && isScrolled) {
+                header.classList.remove('bg-yellow-300', 'shadow-md', 'py-2');
+                header.classList.add('bg-transparent', 'py-4');
+                isScrolled = false;
+                
+                // Change text colors back
+                const logoText = header.querySelector('.text-gray-800');
+                if (logoText) logoText.classList.remove('text-gray-800');
+                if (logoText) logoText.classList.add('text-white');
+                
+                const navLinks = header.querySelectorAll('.text-gray-800');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-gray-800');
+                    link.classList.add('text-white');
+                });
+                
+                const icons = header.querySelectorAll('.text-gray-800');
+                icons.forEach(icon => {
+                    icon.classList.remove('text-gray-800');
+                    icon.classList.add('text-white');
+                });
+            }
+            
+            // Handle scroll to top button
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.remove('hidden');
+            } else {
+                scrollTopBtn.classList.add('hidden');
+            }
+        });
+
+        // Scroll to section function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Toggle testimonials
+        function toggleTestimonials() {
+            const testimonialsSection = document.getElementById('testimonials-section');
+            const toggleButton = document.getElementById('toggle-testimonials');
+            
+            if (showTestimonials) {
+                testimonialsSection.classList.add('hidden');
+                toggleButton.textContent = 'Más información';
+                showTestimonials = false;
+            } else {
+                testimonialsSection.classList.remove('hidden');
+                toggleButton.textContent = 'Ocultar información';
+                showTestimonials = true;
+            }
+        }
+
+        // Set current testimonial
+        function setCurrentTestimonial(index) {
+            currentTestimonial = index;
+            
+            // Update testimonial content
+            const testimonials = [
+                {
+                    quote: "Antes mi hijo no quería probar verduras. Ahora, gracias al Plato Interactivo, es él quien me enseña cómo combinarlas.",
+                    author: "Laura, mamá de Mateo (7 años)"
+                },
+                {
+                    quote: "Los retos semanales nos unieron más. Ya no es una tarea comer sano, ¡es una aventura en familia!",
+                    author: "Carlos, papá de Valentina (9 años)"
+                }
+            ];
+            
+            const testimonialContent = document.getElementById('testimonial-content');
+            testimonialContent.innerHTML = `
+                <blockquote class="text-lg text-gray-800 italic mb-4 nunito-font">"${testimonials[index].quote}"</blockquote>
+                <cite class="text-gray-600 font-medium nunito-font">— ${testimonials[index].author}</cite>
+            `;
+            
+            // Update button states
+            document.getElementById('testimonial-btn-0').className = index === 0 ? 'w-3 h-3 rounded-full bg-green-400' : 'w-3 h-3 rounded-full bg-gray-300';
+            document.getElementById('testimonial-btn-1').className = index === 1 ? 'w-3 h-3 rounded-full bg-green-400' : 'w-3 h-3 rounded-full bg-gray-300';
+        }
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            if (showTestimonials) {
+                currentTestimonial = (currentTestimonial + 1) % 2;
+                setCurrentTestimonial(currentTestimonial);
+            }
+        }, 5000);
+
+        // Show section details
+        function showSection(sectionId) {
+            const messages = {
+                'exploradores': '¡Bienvenido a Exploradores del Sabor! Aquí podrás descubrir el mundo de los alimentos con tus hijos. Haz clic en cualquier fruta o verdura para ver su historia.',
+                'movimiento': '¡Vamos a mover el cuerpo! Selecciona un reto semanal para ti y tu familia. ¡Recuerda que la diversión es la mejor motivación!',
+                'familias': '¡Únete a nuestra comunidad familiar! Comparte tus recetas, logros y experiencias con otras familias. Juntos podemos crear un mundo más saludable.'
+            };
+            alert(messages[sectionId]);
+        }
+
+        // Submit testimonial
+        function submitTestimonial() {
+            const name = document.getElementById('testimonial-name').value;
+            const story = document.getElementById('testimonial-story').value;
+            
+            if (name && story) {
+                alert('¡Gracias por compartir tu historia!');
+                document.getElementById('testimonial-name').value = '';
+                document.getElementById('testimonial-story').value = '';
+            } else {
+                alert('Por favor, completa todos los campos.');
+            }
+        }
+
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add to cart function
+        function addToCart(item) {
+            cartItems.push(item);
+            document.getElementById('cart-count').textContent = cartItems.length;
+            document.getElementById('cart-count').classList.remove('hidden');
+            alert(`¡${item} añadido a tu carrito!`);
+        }
+    </script>
+</body>
+</html>
+
